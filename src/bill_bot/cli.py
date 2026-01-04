@@ -1,5 +1,6 @@
 """CLI entry point for bill-expense-bot."""
 
+from pathlib import Path
 import typer
 
 app = typer.Typer(
@@ -7,13 +8,28 @@ app = typer.Typer(
     help="Download bills from AT&T/Verizon and submit to Expensify",
 )
 
+# Default download directory
+DOWNLOAD_DIR = Path("./downloads")
+
 
 @app.command()
 def download(
     carrier: str = typer.Argument(..., help="Carrier to download from: att, verizon, or all"),
 ):
     """Download bills from a carrier."""
-    typer.echo(f"Download from {carrier} - not implemented yet")
+    carrier = carrier.lower()
+
+    if carrier == "att":
+        from .carriers.att import download_att_bill
+        download_att_bill(DOWNLOAD_DIR)
+    elif carrier == "verizon":
+        typer.echo("Verizon download - not implemented yet")
+    elif carrier == "all":
+        from .carriers.att import download_att_bill
+        download_att_bill(DOWNLOAD_DIR)
+        typer.echo("Verizon download - not implemented yet")
+    else:
+        typer.echo(f"Unknown carrier: {carrier}. Use: att, verizon, or all")
 
 
 @app.command()
