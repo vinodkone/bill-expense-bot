@@ -13,18 +13,18 @@ CLI tool to automatically download bills from AT&T/Verizon and submit to Expensi
 - [x] Add Typer CLI framework
 - [x] Create basic CLI commands: `download`, `submit`, `run`
 
-## Phase 2: AT&T Bill Download 🔄 IN PROGRESS
+## Phase 2: AT&T Bill Download ✅
 - [x] Add Playwright for browser automation
 - [x] Use system Chrome to avoid bot detection
 - [x] Open AT&T, user logs in manually
 - [x] Navigate to billing page (click Account → Billing)
-- [ ] **CURRENT:** Find and click "Download PDF" → "Regular PDF"
-- [ ] Save PDF from blob URL in new tab
+- [x] Find and click "Download PDF" → "Regular PDF"
+- [x] Capture download event and save to ./downloads/
 
-### Current Issues
-1. ~~Direct billing URL gets blocked/redirected~~
-2. ~~PDF opens in new tab as blob: URL~~
-3. **Working on:** "Billing" link not being found on account overview page
+### Solved Issues
+1. Direct billing URL gets blocked → Click through menu instead
+2. PDF opens as blob: URL → Use `expect_download()` to capture
+3. "Billing" link selector → Try multiple selectors
 
 ### AT&T Site Structure (discovered)
 - Login redirects to: `att.com/acctmgmt/overview`

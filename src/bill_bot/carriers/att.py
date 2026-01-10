@@ -69,24 +69,24 @@ def download_att_bill(download_dir: Path) -> Optional[Path]:
 
         try:
             download_btn = page.locator("text=Download PDF").first
-            if download_btn.is_visible(timeout=2000):
-                print("Clicking Download PDF dropdown...")
-                download_btn.click()
-                time.sleep(1)
+            print(f"Download PDF button visible: {download_btn.is_visible(timeout=5000)}")
 
-                regular_pdf = page.locator("text=Regular PDF").first
-                if regular_pdf.is_visible(timeout=2000):
-                    print("Clicking Regular PDF...")
+            print("Clicking Download PDF dropdown...")
+            download_btn.click()
+            time.sleep(1)
 
-                    # Listen for download event
-                    with page.expect_download(timeout=30000) as download_info:
-                        regular_pdf.click()
+            regular_pdf = page.locator("text=Regular PDF").first
+            print(f"Regular PDF option visible: {regular_pdf.is_visible(timeout=3000)}")
 
-                    download = download_info.value
-                    print(f"Download started: {download.suggested_filename}")
-                    download.save_as(save_path)
-                    print(f"Bill saved to: {save_path}")
-                    downloaded = True
+            print("Clicking Regular PDF...")
+            with page.expect_download(timeout=30000) as download_info:
+                regular_pdf.click()
+
+            download = download_info.value
+            print(f"Download started: {download.suggested_filename}")
+            download.save_as(save_path)
+            print(f"Bill saved to: {save_path}")
+            downloaded = True
         except Exception as e:
             print(f"Download failed: {e}")
 
