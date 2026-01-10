@@ -1,0 +1,87 @@
+# Bill Expense Bot - Implementation Plan
+
+## Overview
+CLI tool to automatically download bills from AT&T/Verizon and submit to Expensify.
+
+## Approach
+**Deterministic first**, then rebuild with LLM-driven approach to learn both.
+
+---
+
+## Phase 1: Project Setup ✅
+- [x] Initialize Python project with pyproject.toml
+- [x] Add Typer CLI framework
+- [x] Create basic CLI commands: `download`, `submit`, `run`
+
+## Phase 2: AT&T Bill Download 🔄 IN PROGRESS
+- [x] Add Playwright for browser automation
+- [x] Use system Chrome to avoid bot detection
+- [x] Open AT&T, user logs in manually
+- [x] Navigate to billing page (click Account → Billing)
+- [ ] **CURRENT:** Find and click "Download PDF" → "Regular PDF"
+- [ ] Save PDF from blob URL in new tab
+
+### Current Issues
+1. ~~Direct billing URL gets blocked/redirected~~
+2. ~~PDF opens in new tab as blob: URL~~
+3. **Working on:** "Billing" link not being found on account overview page
+
+### AT&T Site Structure (discovered)
+- Login redirects to: `att.com/acctmgmt/overview`
+- Billing page: `att.com/acctmgmt/billing/mybillingcenter`
+- Download PDF is a dropdown → "Regular PDF" option
+- PDF opens as blob: URL in new tab
+
+## Phase 3: Verizon Bill Download ⏳
+- [ ] Similar flow to AT&T
+- [ ] Discover Verizon site structure
+
+## Phase 4: Expensify Integration ⏳
+- [ ] Open Expensify, user logs in manually
+- [ ] Create expense report for the month
+- [ ] Upload PDF bills
+- [ ] Let SmartScan extract details
+
+## Phase 5: Full Workflow ⏳
+- [ ] Wire up `bill-bot run` command
+- [ ] Download all → Submit to Expensify
+
+---
+
+## Technical Notes
+
+### Chrome Path
+```
+/Applications/Google Chrome 2.app/Contents/MacOS/Google Chrome
+```
+
+### Bot Detection Bypass
+```python
+p.chromium.launch_persistent_context(
+    args=["--disable-blink-features=AutomationControlled"],
+)
+```
+
+### Blob URL PDF Extraction
+```javascript
+const response = await fetch(document.location.href);
+const blob = await response.blob();
+const reader = new FileReader();
+reader.readAsDataURL(blob);
+// Then base64 decode in Python
+```
+
+---
+
+## Commands
+```bash
+# Activate venv
+cd /Users/vinod/workspace/bill-expense-bot
+source .venv/bin/activate
+
+# Test AT&T download
+bill-bot download att
+
+# View help
+bill-bot --help
+```
