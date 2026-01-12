@@ -4,7 +4,7 @@
 CLI tool to automatically download bills from AT&T/Verizon and submit to Expensify.
 
 ## Approach
-**Deterministic first**, then rebuild with LLM-driven approach to learn both.
+End-to-end with one provider first (AT&T), then add more carriers.
 
 ---
 
@@ -32,19 +32,20 @@ CLI tool to automatically download bills from AT&T/Verizon and submit to Expensi
 - Download PDF is a dropdown → "Regular PDF" option
 - PDF opens as blob: URL in new tab
 
-## Phase 3: Verizon Bill Download ⏳
-- [ ] Similar flow to AT&T
-- [ ] Discover Verizon site structure
-
-## Phase 4: Expensify Integration ⏳
+## Phase 3: Expensify Integration ⏳
 - [ ] Open Expensify, user logs in manually
 - [ ] Create expense report for the month
 - [ ] Upload PDF bills
 - [ ] Let SmartScan extract details
 
-## Phase 5: Full Workflow ⏳
+## Phase 4: Full Workflow ⏳
 - [ ] Wire up `bill-bot run` command
-- [ ] Download all → Submit to Expensify
+- [ ] Download AT&T → Submit to Expensify
+
+## Phase 5: Verizon Bill Download ⏳
+- [ ] Similar flow to AT&T
+- [ ] Discover Verizon site structure
+- [ ] Add carrier selection back to CLI
 
 ---
 

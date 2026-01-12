@@ -19,3 +19,4 @@ env/
 # Project specific
 downloads/
 .DS_Store
+.browser_session/
